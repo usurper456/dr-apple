@@ -1,6 +1,5 @@
 import { MapPin, Clock, Phone, MessageCircle } from 'lucide-react';
 import { siteConfig } from '@/data/siteConfig';
-import { WhatsAppGlyph } from '@/components/WhatsAppGlyph';
 import { Reveal } from '@/components/Reveal';
 import { usePageMeta } from '@/hooks/usePageMeta';
 

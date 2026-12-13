@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ChevronLeft, MapPin, Home, MessageCircle, CheckCircle2, XCircle } from 'lucide-react';
+import { ChevronLeft, MapPin, MessageCircle, CheckCircle2, XCircle } from 'lucide-react';
 import { formatNaira } from '@/lib/properties';
 import { siteConfig } from '@/data/siteConfig';
 import { usePropertyBySlug } from '@/hooks/usePropertyBySlug';

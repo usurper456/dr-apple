@@ -21,7 +21,7 @@ export function HeroSlideshow() {
           headline: b.title,
           subtext: b.subtitle,
           linkLabel: 'View product',
-          href: b.cta_href,
+          href: b.cta_product_slug ? `/product/${b.cta_product_slug}` : '/shop',
           image: b.image_url,
           alt: b.title,
         }))

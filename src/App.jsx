@@ -7,13 +7,18 @@ import { AuthProvider } from '@/admin/AuthContext';
 import { AdminGuard } from '@/admin/AdminGuard';
 import { AdminLogin } from '@/admin/AdminLogin';
 import { AdminProducts } from '@/admin/AdminProducts';
+import { AdminBanners } from '@/admin/AdminBanners';
+import { AdminProperties } from '@/admin/AdminProperties';
 import { AdminAdmins } from '@/admin/AdminAdmins';
 import { AdminActivity } from '@/admin/AdminActivity';
+import { NotificationProvider } from '@/admin/Notifications';
 import { HomePage } from '@/pages/HomePage';
 import { ShopPage } from '@/pages/ShopPage';
 import { ProductPage } from '@/pages/ProductPage';
 import { AboutPage } from '@/pages/AboutPage';
 import { ContactPage } from '@/pages/ContactPage';
+import { HomesPage } from '@/pages/HomesPage';
+import { PropertyPage } from '@/pages/PropertyPage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 import { useNoindex } from '@/hooks/useNoindex';
 
@@ -34,6 +39,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <AuthProvider>
+        <NotificationProvider>
         <LoadingScreen />
         <ScrollToTop />
         <Routes>
@@ -41,6 +47,8 @@ export default function App() {
           <Route path="/admin" element={<AdminLoginRoute />} />
           <Route element={<AdminGuard />}>
             <Route path="/admin/products" element={<AdminProducts />} />
+            <Route path="/admin/banners" element={<AdminBanners />} />
+            <Route path="/admin/properties" element={<AdminProperties />} />
           </Route>
           <Route element={<AdminGuard ownerOnly />}>
             <Route path="/admin/admins" element={<AdminAdmins />} />
@@ -60,6 +68,8 @@ export default function App() {
                     <Route path="/product/:id" element={<ProductPage />} />
                     <Route path="/about" element={<AboutPage />} />
                     <Route path="/contact" element={<ContactPage />} />
+                    <Route path="/homes" element={<HomesPage />} />
+                    <Route path="/homes/:slug" element={<PropertyPage />} />
                     <Route path="*" element={<NotFoundPage />} />
                   </Routes>
                 </main>
@@ -68,6 +78,7 @@ export default function App() {
             }
           />
         </Routes>
+        </NotificationProvider>
       </AuthProvider>
     </BrowserRouter>
   );

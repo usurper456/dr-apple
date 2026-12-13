@@ -7,7 +7,7 @@ import { useNotify } from '@/admin/Notifications';
 import { AutocompleteInput } from '@/admin/AutocompleteInput';
 import { InfoTip } from '@/admin/InfoTip';
 import { MAX_IMAGES, MAX_DESCRIPTION_CHARS, validateFiles, uploadImages } from '@/lib/uploads';
-import { Search, Plus, Pencil, Trash2, X, Upload, ArrowLeft, ArrowRight, ImagePlus } from 'lucide-react';
+import { Search, Plus, Pencil, Trash2, X, ArrowLeft, ArrowRight, ImagePlus } from 'lucide-react';
 
 function slugify(text) {
   return text

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { MapPin, Clock, Truck, Store, ArrowRight } from 'lucide-react';
+import { MapPin, Clock, Truck, Store, ArrowRight, Building2 } from 'lucide-react';
 import { HeroSlideshow } from '@/components/HeroSlideshow';
 import { ProductCard } from '@/components/ProductCard';
 import { Reveal } from '@/components/Reveal';
@@ -101,6 +101,42 @@ export function HomePage() {
               Browse all products
             </Link>
           </div>
+        </div>
+      </section>
+
+      {/* Dr Apple Homes promo */}
+      <section className="bg-white py-16 sm:py-20">
+        <div className="mx-auto max-w-site px-5">
+          <Reveal>
+            <div className="relative overflow-hidden rounded-3xl">
+              <img
+                src="https://images.pexels.com/photos/7031406/pexels-photo-7031406.jpeg?auto=compress&cs=tinysrgb&w=1600"
+                alt="Modern house from Dr Apple Homes"
+                loading="lazy"
+                className="aspect-[16/9] w-full object-cover sm:aspect-[21/9]"
+              />
+              <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/40 to-transparent" />
+              <div className="absolute inset-0 flex flex-col items-start justify-center p-6 sm:p-12">
+                <p className="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.18em] text-white/80">
+                  <Building2 size={15} />
+                  Dr Apple Homes
+                </p>
+                <h2 className="mt-2 max-w-md text-2xl font-semibold tracking-tight text-white sm:text-4xl">
+                  Looking for a place to call home?
+                </h2>
+                <p className="mt-2 max-w-sm text-[14px] leading-relaxed text-white/80 sm:text-base">
+                  Duplexes, apartments and penthouses across Nigeria — from the name you already trust.
+                </p>
+                <Link
+                  to="/homes"
+                  className="mt-5 inline-flex items-center gap-1.5 rounded-full bg-white px-6 py-3 text-[14px] font-semibold text-ink transition-opacity hover:opacity-85"
+                >
+                  Explore Homes
+                  <ArrowRight size={16} />
+                </Link>
+              </div>
+            </div>
+          </Reveal>
         </div>
       </section>
 

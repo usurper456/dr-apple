@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabase';
 import { useNoindex } from '@/hooks/useNoindex';
 import { useNotify } from '@/admin/Notifications';
-import { MAX_IMAGES, MIN_BANNERS, validateFiles, uploadImages } from '@/lib/uploads';
+import { MAX_BANNERS, MIN_BANNERS, validateFiles, uploadImages } from '@/lib/uploads';
 import { X, Upload, ArrowUp, ArrowDown, Trash2, Plus, Pencil } from 'lucide-react';
 
 export function AdminBanners() {
@@ -202,7 +202,7 @@ export function AdminBanners() {
   );
 }
 
-function BannerForm({ form, setForm, products, onSave, onClose, saving }) {
+function BannerForm({ form, setForm, products, onSave, onClose, onValidationError, saving }) {
   const update = (patch) => setForm((f) => ({ ...f, ...patch }));
 
   const handleFile = (e) => {

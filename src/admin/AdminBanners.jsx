@@ -3,7 +3,7 @@ import { supabase } from '@/lib/supabase';
 import { useNoindex } from '@/hooks/useNoindex';
 import { useNotify } from '@/admin/Notifications';
 import { MAX_IMAGES, MIN_BANNERS, validateFiles, uploadImages } from '@/lib/uploads';
-import { X, Upload, ArrowUp, ArrowDown, Trash2, Plus } from 'lucide-react';
+import { X, Upload, ArrowUp, ArrowDown, Trash2, Plus, Pencil } from 'lucide-react';
 
 export function AdminBanners() {
   useNoindex();
@@ -36,24 +36,46 @@ export function AdminBanners() {
   const atMax = banners.length >= MAX_BANNERS;
   const atMin = banners.length <= MIN_BANNERS;
 
+  const startEdit = (banner) => {
+    setEditing({
+      id: banner.id,
+      title: banner.title,
+      subtitle: banner.subtitle ?? '',
+      image_url: banner.image_url,
+      imageFile: null,
+      imagePreview: banner.image_url,
+      cta_product_slug: banner.cta_product_slug ?? '',
+    });
+  };
+
   const handleSave = async () => {
     if (!editing) return;
     setSaving(true);
     try {
-      if (!editing.title.trim() || !editing.imageFile) {
-        throw new Error('A title and an image are required.');
+      if (!editing.title.trim()) {
+        throw new Error('A title is required.');
       }
-      const [url] = await uploadImages([editing.imageFile], 'banners', 'banners');
+      if (!editing.imageFile && !editing.image_url) {
+        throw new Error('An image is required.');
+      }
+      let imageUrl = editing.image_url;
+      if (editing.imageFile) {
+        [imageUrl] = await uploadImages([editing.imageFile], 'banners', 'banners');
+      }
       const payload = {
         title: editing.title.trim(),
         subtitle: editing.subtitle.trim() || null,
-        image_url: url,
+        image_url: imageUrl,
         cta_product_slug: editing.cta_product_slug || null,
-        sort_order: banners.length,
       };
-      const { error } = await supabase.from('banners').insert(payload);
+      const { error } = editing.id
+        ? await supabase.from('banners').update(payload).eq('id', editing.id)
+        : await supabase.from('banners').insert({ ...payload, sort_order: banners.length });
       if (error) throw error;
-      notifySuccess('Banner added', `"${payload.title}" is now on the homepage.`);
+      notifySuccess(
+        editing.id ? 'Banner saved' : 'Banner added',
+        `"${payload.title}" is now on the homepage.`
+      );
       setEditing(null);
       await refresh();
     } catch (err) {
@@ -146,6 +168,13 @@ export function AdminBanners() {
                 )}
               </div>
               <button
+                onClick={() => startEdit(b)}
+                className="rounded-lg p-2 text-ink/60 transition-colors hover:bg-black/5 hover:text-ink"
+                aria-label={`Edit banner ${b.title}`}
+              >
+                <Pencil size={15} />
+              </button>
+              <button
                 onClick={() => handleDelete(b)}
                 disabled={atMin}
                 className="rounded-lg p-2 text-ink/50 transition-colors hover:bg-red-50 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-30"
@@ -165,6 +194,7 @@ export function AdminBanners() {
           products={products}
           onSave={handleSave}
           onClose={() => setEditing(null)}
+          onValidationError={(msg) => notifyError('Check the banner image', msg)}
           saving={saving}
         />
       )}
@@ -180,7 +210,8 @@ function BannerForm({ form, setForm, products, onSave, onClose, saving }) {
     if (!file) return;
     const errors = validateFiles([file], 0);
     if (errors.length > 0) {
-      notifyErrorLocal(errors[0]);
+      update({ imageFile: null });
+      onValidationError(errors[0]);
       return;
     }
     const reader = new FileReader();
@@ -188,15 +219,11 @@ function BannerForm({ form, setForm, products, onSave, onClose, saving }) {
     reader.readAsDataURL(file);
   };
 
-  const notifyErrorLocal = (msg) => {
-    window.alert(msg);
-  };
-
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/30 p-4 backdrop-blur-sm">
       <div className="my-8 w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-semibold text-ink">Add banner</h2>
+          <h2 className="text-lg font-semibold text-ink">{form.id ? 'Edit banner' : 'Add banner'}</h2>
           <button onClick={onClose} className="rounded-lg p-1.5 text-ink/50 hover:bg-black/5" aria-label="Close">
             <X size={18} />
           </button>
@@ -258,7 +285,7 @@ function BannerForm({ form, setForm, products, onSave, onClose, saving }) {
           </button>
           <button
             onClick={onSave}
-            disabled={saving || !form.title || !form.imageFile}
+            disabled={saving || !form.title || (!form.imageFile && !form.image_url)}
             className="rounded-full bg-accent px-5 py-2 text-[13px] font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-40"
           >
             {saving ? 'Saving...' : 'Save banner'}

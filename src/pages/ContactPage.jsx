@@ -85,24 +85,28 @@ export function ContactPage() {
             </div>
           </Reveal>
 
-          {/* Map */}
+          {/* Map — interactive, NOT wrapped in a link so pan/zoom works */}
           <Reveal delay={80}>
             <div className="overflow-hidden rounded-2xl bg-[#f5f5f7]">
-              <a
-                href={siteConfig.location.mapUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block"
-                aria-label="Open Google Maps"
-              >
-                <iframe
-                  title="Map of Dr Apple, Rahma Plaza, Farm Center, Kano"
-                  src="https://www.google.com/maps?q=Rahma+Plaza+Farm+Center+Kano&output=embed"
-                  className="h-[360px] w-full border-0 md:h-full md:min-h-[420px]"
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                />
-              </a>
+              <iframe
+                title="Map of Dr Apple, Rahma Plaza, Farm Center, Kano"
+                src="https://www.google.com/maps?q=Rahma+Plaza+Farm+Center+Kano&z=16&output=embed"
+                className="h-[360px] w-full border-0 md:h-full md:min-h-[420px]"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
+              <div className="flex items-center justify-between px-4 py-3">
+                <p className="text-[12px] text-ink/50">Interactive map — drag to pan, pinch or scroll to zoom.</p>
+                <a
+                  href={siteConfig.location.mapUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[13px] text-accent hover:underline"
+                >
+                  Open in Google Maps →
+                </a>
+              </div>
             </div>
           </Reveal>
         </div>
@@ -111,17 +115,7 @@ export function ContactPage() {
   );
 }
 
-function Detail({
-  icon,
-  title,
-  lines,
-  link,
-}: {
-  icon: React.ReactNode;
-  title: string;
-  lines: string[];
-  link?: { label: string; href: string };
-}) {
+function Detail({ icon, title, lines, link }) {
   return (
     <div>
       <div className="flex items-center gap-2 text-ink/70">

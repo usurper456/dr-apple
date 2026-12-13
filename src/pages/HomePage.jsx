@@ -135,17 +135,7 @@ export function HomePage() {
   );
 }
 
-function InfoCard({
-  icon,
-  title,
-  text,
-  link,
-}: {
-  icon: React.ReactNode;
-  title: string;
-  text: string;
-  link?: { label: string; href: string };
-}) {
+function InfoCard({ icon, title, text, link }) {
   return (
     <Reveal>
       <div className="flex flex-col items-center rounded-2xl bg-[#f5f5f7] p-6 text-center sm:items-start sm:text-left">

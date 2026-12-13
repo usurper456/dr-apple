@@ -8,6 +8,8 @@ import { supabase, STORAGE_BUCKET, HOMES_BUCKET } from '@/lib/supabase';
 export const MAX_IMAGES = 6;
 export const MAX_FILE_MB = 8;
 export const MAX_DESCRIPTION_CHARS = 160;
+export const MAX_BANNERS = 8;
+export const MIN_BANNERS = 4;
 
 export function validateFiles(files, currentCount) {
   const errors = [];

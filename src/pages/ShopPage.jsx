@@ -3,7 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { Search, X } from 'lucide-react';
 import { ProductCard } from '@/components/ProductCard';
 import { Reveal } from '@/components/Reveal';
-import { brands, categories, type CategoryId } from '@/data/categories';
+import { brands, categories } from '@/data/categories';
 import { useProducts } from '@/hooks/useProducts';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
@@ -15,31 +15,39 @@ export function ShopPage() {
 
   const { products, loading } = useProducts();
   const [params, setParams] = useSearchParams();
-  const categoryParam = (params.get('category') as CategoryId | null) ?? 'all';
+  const categoryParam = params.get('category') ?? 'all';
+  const brandParam = params.get('brand') ?? 'all';
   const [query, setQuery] = useState('');
 
-  const activeCategory: CategoryId | 'all' = categories.some(
-    (c) => c.id === categoryParam
-  )
+  const activeCategory = categories.some((c) => c.id === categoryParam)
     ? categoryParam
     : 'all';
+  const activeBrand = brands.some((b) => b.id === brandParam) ? brandParam : 'all';
 
   const filtered = useMemo(() => {
     return products.filter((p) => {
       const catOk = activeCategory === 'all' || p.category === activeCategory;
+      const brandOk = activeBrand === 'all' || p.brand === activeBrand;
       const q = query.trim().toLowerCase();
       const searchOk =
         !q ||
         p.name.toLowerCase().includes(q) ||
         p.brand.toLowerCase().includes(q);
-      return catOk && searchOk;
+      return catOk && brandOk && searchOk;
     });
-  }, [products, activeCategory, query]);
+  }, [products, activeCategory, activeBrand, query]);
 
-  const setCategory = (id: CategoryId | 'all') => {
+  const setCategory = (id) => {
     const next = new URLSearchParams(params);
     if (id === 'all') next.delete('category');
     else next.set('category', id);
+    setParams(next, { replace: true });
+  };
+
+  const setBrand = (id) => {
+    const next = new URLSearchParams(params);
+    if (id === 'all') next.delete('brand');
+    else next.set('brand', id);
     setParams(next, { replace: true });
   };
 
@@ -98,11 +106,31 @@ export function ShopPage() {
       </div>
 
       <div className="mx-auto max-w-site px-5 py-10">
-        {/* Brand legend */}
-        <div className="mb-8 flex flex-wrap items-center gap-x-4 gap-y-2 text-[12px] text-ink/50">
+        {/* Brand filter — clickable, darker when selected */}
+        <div className="mb-8 flex flex-wrap items-center gap-x-4 gap-y-2 text-[12px]">
           <span className="font-medium text-ink/70">Brands:</span>
+          <button
+            onClick={() => setBrand('all')}
+            className={`transition-colors ${
+              activeBrand === 'all'
+                ? 'font-semibold text-ink'
+                : 'text-ink/50 hover:text-ink/80'
+            }`}
+          >
+            All
+          </button>
           {brands.map((b) => (
-            <span key={b.id}>{b.label}</span>
+            <button
+              key={b.id}
+              onClick={() => setBrand(b.id)}
+              className={`transition-colors ${
+                activeBrand === b.id
+                  ? 'font-semibold text-ink'
+                  : 'text-ink/50 hover:text-ink/80'
+              }`}
+            >
+              {b.label}
+            </button>
           ))}
         </div>
 
@@ -119,6 +147,7 @@ export function ShopPage() {
               onClick={() => {
                 setQuery('');
                 setCategory('all');
+                setBrand('all');
               }}
               className="mt-4 text-[13px] text-accent hover:underline"
             >
@@ -139,15 +168,7 @@ export function ShopPage() {
   );
 }
 
-function TabChip({
-  label,
-  active,
-  onClick,
-}: {
-  label: string;
-  active: boolean;
-  onClick: () => void;
-}) {
+function TabChip({ label, active, onClick }) {
   return (
     <button
       onClick={onClick}

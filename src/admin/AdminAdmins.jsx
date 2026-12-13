@@ -1,20 +1,16 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useAuth } from '@/admin/AuthContext';
 import { useNoindex } from '@/hooks/useNoindex';
-import { supabase } from '@/lib/supabase';
 import { Plus, Trash2, X } from 'lucide-react';
-import type { ProfileRow } from '@/types/database';
-
-type Admin = ProfileRow;
 
 const EDGE_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/admin-manage`;
 
 export function AdminAdmins() {
   useNoindex();
   const { user, session } = useAuth();
-  const [admins, setAdmins] = useState<Admin[]>([]);
+  const [admins, setAdmins] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState(null);
   const [showForm, setShowForm] = useState(false);
   const [form, setForm] = useState({ username: '', password: '', role: 'admin' });
   const [busy, setBusy] = useState(false);
@@ -31,7 +27,7 @@ export function AdminAdmins() {
         throw new Error(body.error || 'Failed to load admins');
       }
       const data = await res.json();
-      setAdmins(data.admins as Admin[]);
+      setAdmins(data.admins);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to load admins');
     } finally {
@@ -73,7 +69,7 @@ export function AdminAdmins() {
     }
   };
 
-  const handleDelete = async (admin: Admin) => {
+  const handleDelete = async (admin) => {
     if (admin.id === user?.id) {
       setError('Cannot remove yourself');
       return;
